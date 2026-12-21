@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<form method="get"><input type="date" name="day" value="{{ day }}"><button>Load date</button></form>
+<form method="post">
+  <input type="hidden" name="token" value="{{ session.token }}"><input type="hidden" name="day" value="{{ day }}">
+  <table><tr><th>USN</th><th>Name</th><th>Status on {{ day }}</th></tr>
+  {% for s in students %}<tr><td>{{ s.usn }}</td><td>{{ s.name }}</td><td>
+    <label><input type="radio" name="s{{ s.id }}" value="Present" {% if s.status != 'Absent' %}checked{% endif %}> Present</label>
+    <label><input type="radio" name="s{{ s.id }}" value="Absent" {% if s.status == 'Absent' %}checked{% endif %}> Absent</label>
+  </td></tr>{% endfor %}</table>
+  <button>Save attendance</button>
+</form>
+{% endblock %}
