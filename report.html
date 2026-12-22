@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<table><tr><th>USN</th><th>Name</th><th>Present</th><th>Classes</th><th>%</th></tr>
+{% for r in rows %}<tr><td>{{ r.usn }}</td><td>{{ r.name }}</td><td>{{ r.present }}</td><td>{{ r.total }}</td>
+<td>{{ (100 * r.present / r.total) | round(1) if r.total else '-' }}</td></tr>{% endfor %}</table>
+{% endblock %}
