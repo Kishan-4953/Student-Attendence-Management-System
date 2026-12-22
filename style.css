@@ -1,0 +1,8 @@
+body{font-family:Arial,sans-serif;max-width:760px;margin:auto;padding:16px;background:#f7f8fa;color:#222}
+nav,form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+form[method=post]:has(table){display:block}
+table{width:100%;border-collapse:collapse;background:#fff;margin:10px 0}
+td,th{border:1px solid #ddd;padding:8px;text-align:left}
+input,button{padding:7px}
+button{background:#2563eb;color:#fff;border:0;border-radius:4px;cursor:pointer}
+.msg{background:#fff3c4;padding:8px}

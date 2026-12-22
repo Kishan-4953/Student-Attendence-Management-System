@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: attendance
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-prootpass"]
+      interval: 5s
+      retries: 30
+  web:
+    build: .
+    ports: ["5000:5000"]
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: rootpass
+      SECRET_KEY: change-this-for-demo
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  dbdata:
